@@ -157,7 +157,9 @@ jobs:
   build-release:
     name: Build signed release APK
     needs: [check-signing-secrets, build-debug]
-    if: needs.check-signing-secrets.outputs.available == 'true'
+    if: needs.check-signing-secrets.outputs.available == 'true' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -190,17 +192,41 @@ jobs:
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
 
-      - name: Decode keystore
+      # Uses your repository secrets when they exist. Without them (manual run only) a one-off key
+      # is generated so you still get an installable release APK. A one-off key changes every build,
+      # so to update an installed app in place, add the four secrets and keep using the same key.
+      - name: Prepare signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
-        run: echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
-
-      - name: Build signed release APK
-        env:
-          KEYSTORE_PATH: ${{ runner.temp }}/release.jks
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          HAVE_SECRETS: ${{ needs.check-signing-secrets.outputs.available }}
+        run: |
+          if [ "$HAVE_SECRETS" = "true" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+            echo "SIGNING_KIND=your own key (repository secrets)" >> "$GITHUB_ENV"
+          else
+            pw="$(openssl rand -hex 16)"
+            keytool -genkeypair -keystore "$RUNNER_TEMP/release.jks" -storetype PKCS12 \
+              -alias volumewake -keyalg RSA -keysize 4096 -validity 36500 \
+              -storepass "$pw" -keypass "$pw" -dname "CN=VolumeWake, O=VolumeWake, C=US"
+            echo "::add-mask::$pw"
+            {
+              echo "KEY_ALIAS=volumewake"
+              echo "KEY_PASSWORD=$pw"
+              echo "STORE_PASSWORD=$pw"
+              echo "SIGNING_KIND=a one-off key generated for this build"
+            } >> "$GITHUB_ENV"
+          fi
+          echo "KEYSTORE_PATH=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+
+      - name: Build signed release APK
+        env:
+          # Secrets-based values, if present, are exported by the step above only in the fallback case.
+          KEY_ALIAS: ${{ env.KEY_ALIAS || secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ env.KEY_PASSWORD || secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ env.STORE_PASSWORD || secrets.STORE_PASSWORD }}
         run: gradle :app:assembleRelease --stacktrace --no-daemon
 
       - name: Upload release APK
@@ -210,3 +236,17 @@ jobs:
           path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30
+
+      # Manual runs also publish a GitHub Release, so the APK can be downloaded from the
+      # repository's Releases page (no Actions artifact needed).
+      - name: Publish GitHub Release
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          apk="$(ls app/build/outputs/apk/release/*.apk | head -n 1)"
+          cp "$apk" "VolumeWake-release.apk"
+          gh release create "v1.0.0-build${{ github.run_number }}" "VolumeWake-release.apk" \
+            --repo "${{ github.repository }}" \
+            --title "VolumeWake 1.0.0 (build ${{ github.run_number }})" \
+            --notes "Release APK, signed with ${SIGNING_KIND}. Allow installs from unknown sources, then open the app and follow the Setup Guide."
