@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  All user-visible text lives here so the app can be translated by copying this file to
+  values-XX/strings.xml. Rules for translators:
+   * Keep %1$s / %1$d placeholders (and %% for a literal percent sign).
+   * Keep \n line breaks where they appear.
+   * Menu names of Android/OEM settings should match the target phone's language.
+-->
+<resources>
+    <string name="app_name" translatable="false">VolumeWake</string>
+
+    <!-- Common -->
+    <string name="common_on">On</string>
+    <string name="common_off">Off</string>
+    <string name="common_back">Back</string>
+    <string name="common_next">Next</string>
+    <string name="common_done">Done</string>
+    <string name="common_ok">OK</string>
+    <string name="common_cancel">Cancel</string>
+    <string name="common_grant">Grant</string>
+    <string name="common_fix">Fix</string>
+    <string name="common_optional">Optional</string>
+    <string name="common_open_settings">Open settings</string>
+    <string name="common_copy_report">Copy report</string>
+    <string name="common_report_copied">Report copied to the clipboard</string>
+    <string name="common_ok_status">OK</string>
+    <string name="common_missing_status">Missing</string>
+    <string name="common_check_passed">Passed</string>
+    <string name="common_check_failed">Needs attention</string>
+    <string name="common_confirmed">Confirmed</string>
+    <string name="common_not_confirmed">Not confirmed</string>
+
+    <!-- Navigation / titles -->
+    <string name="nav_home">Home</string>
+    <string name="nav_triggers">Triggers</string>
+    <string name="nav_backup">Backup</string>
+    <string name="nav_appearance">Look</string>
+    <string name="nav_more">More</string>
+    <string name="title_triggers">Triggers</string>
+    <string name="title_backup">Backup methods</string>
+    <string name="title_appearance">Appearance</string>
+    <string name="title_more">More</string>
+    <string name="title_setup">Setup guide</string>
+    <string name="title_trouble">Troubleshooting</string>
+    <string name="title_about">About</string>
+
+    <!-- Home -->
+    <string name="home_tagline">Your volume keys, now a power button.</string>
+    <string name="home_status_active">Active</string>
+    <string name="home_status_inactive">Inactive</string>
+    <string name="home_status_limited">Active · limited</string>
+    <string name="home_toggle_cd_on">VolumeWake is on. Double tap to turn it off.</string>
+    <string name="home_toggle_cd_off">VolumeWake is off. Double tap to turn it on.</string>
+    <string name="home_hint_active">Use your volume keys with the screen off to wake your phone.</string>
+    <string name="home_hint_inactive">Tap the power ring to start listening for your volume keys.</string>
+    <string name="home_hint_limited">Accessibility is off, so the screen can be woken but not locked.</string>
+    <string name="home_setup_incomplete_title">Setup is not finished</string>
+    <string name="home_setup_incomplete_body">%1$d of %2$d checks need attention. VolumeWake may stop working in deep sleep until they are fixed.</string>
+    <string name="home_setup_cta">Open setup guide</string>
+    <string name="home_setup_done_title">Everything is set up</string>
+    <string name="home_setup_done_body">All checks passed. Use “Test it now” to confirm it works on your phone.</string>
+    <string name="home_test_button">Test it now</string>
+    <string name="home_no_gesture_title">No gesture is active</string>
+    <string name="home_no_gesture_body">Every gesture is set to “Do nothing”, so your volume keys have no effect yet.</string>
+    <string name="home_no_gesture_cta">Choose a trigger</string>
+    <string name="home_battery_title">Battery impact</string>
+    <string name="home_battery_off">Not running – no battery used.</string>
+    <string name="home_battery_estimate">About %1$s%% of the battery per day (rough estimate)</string>
+    <string name="impact_low">Low</string>
+    <string name="impact_medium">Medium</string>
+    <string name="impact_high">High</string>
+    <string name="impact_core">Core service and accessibility</string>
+    <string name="impact_audio">Keep-alive audio</string>
+    <string name="impact_cpu">Keep CPU awake</string>
+    <string name="impact_proximity">Hand-wave sensor</string>
+    <string name="impact_shake">Shake sensor</string>
+    <string name="impact_overlay">Floating button</string>
+    <string name="home_usage_title">Usage</string>
+    <string name="home_usage_empty">No triggers yet. Press your volume keys to try it.</string>
+    <string name="home_usage_total">%1$d triggers so far</string>
+    <string name="home_usage_last">Last trigger: %1$s</string>
+    <string name="home_error_title">Something needs attention</string>
+
+    <!-- Runtime errors -->
+    <string name="err_accessibility">The accessibility service is not running. Locking the screen and the power menu need it.</string>
+    <string name="err_audio">Keep-alive audio could not start. Volume keys may not work with the screen off on this phone.</string>
+    <string name="err_media_session">The media session could not start. The fallback key path is unavailable.</string>
+    <string name="err_action">The last action could not be completed.</string>
+    <string name="err_service_blocked">Android did not allow VolumeWake to start in the background. Open the app once to restart it.</string>
+    <string name="err_overlay">The floating button could not be shown. Check the overlay permission or enable the accessibility service.</string>
+
+    <!-- Triggers -->
+    <string name="trig_intro">Choose what each volume-key gesture does. A gesture set to “Do nothing” never delays your normal volume keys.</string>
+    <string name="trig_single">Single press</string>
+    <string name="trig_single_desc">One quick press.</string>
+    <string name="trig_double">Double press</string>
+    <string name="trig_double_desc">Two quick presses of the same key.</string>
+    <string name="trig_long">Long press</string>
+    <string name="trig_long_desc">Hold a key down.</string>
+    <string name="trig_both">Both keys together</string>
+    <string name="trig_both_desc">Press volume up and down at the same time.</string>
+    <string name="trig_action_label">Action</string>
+    <string name="trig_key_label">Key</string>
+    <string name="key_up">Volume up</string>
+    <string name="key_down">Volume down</string>
+    <string name="key_either">Either</string>
+    <string name="action_none">Do nothing</string>
+    <string name="action_screen_on">Turn screen on</string>
+    <string name="action_screen_off">Lock / turn screen off</string>
+    <string name="action_toggle">Toggle screen on / off</string>
+    <string name="action_power_menu">Open power menu</string>
+    <string name="action_screenshot">Take screenshot</string>
+    <string name="trig_empty_title">No gesture is active</string>
+    <string name="trig_empty_body">Pick an action for at least one gesture, otherwise VolumeWake has nothing to do.</string>
+    <string name="trig_timing_title">Timing</string>
+    <string name="trig_speed_title">Press speed</string>
+    <string name="trig_speed_desc">The longest pause allowed between the two presses of a double press. Raise it if double presses are missed.</string>
+    <string name="trig_ms_value">%1$d ms</string>
+    <string name="trig_long_title">Long-press duration</string>
+    <string name="trig_long_desc_slider">How long a key must be held for a long press.</string>
+    <string name="trig_test_title">Try your gestures</string>
+    <string name="trig_test_idle">Press a volume key gesture to see what VolumeWake detects.</string>
+    <string name="trig_test_result">Detected: %1$s (%2$s)</string>
+    <string name="trig_test_both_keys">both keys</string>
+    <string name="source_accessibility">accessibility</string>
+    <string name="source_media">media-session fallback</string>
+    <string name="source_test">test</string>
+    <string name="trig_behavior_title">Behavior</string>
+    <string name="trig_haptic">Haptic feedback</string>
+    <string name="trig_haptic_desc">A short vibration when a gesture is recognised.</string>
+    <string name="trig_block">Block normal volume change</string>
+    <string name="trig_block_desc">Stops the volume from changing for keys that are used by a gesture. Keys not used by any gesture are never blocked.</string>
+    <string name="block_off">Never</string>
+    <string name="block_screen_off">Screen off</string>
+    <string name="block_always">Always</string>
+    <string name="trig_calls">Pause during calls</string>
+    <string name="trig_calls_desc">Gestures are ignored while a call is ringing or active, so you can still change the call volume.</string>
+    <string name="trig_media">Pause while media plays</string>
+    <string name="trig_media_desc">Gestures are ignored while another app is playing music or video.</string>
+    <string name="trig_schedule_title">Active hours</string>
+    <string name="trig_schedule_switch">Only work at certain times</string>
+    <string name="trig_schedule_switch_desc">Outside these hours your volume keys behave normally.</string>
+    <string name="trig_schedule_from">From %1$s</string>
+    <string name="trig_schedule_to">Until %1$s</string>
+    <string name="trig_schedule_days">Days</string>
+    <string name="day_mon">Mon</string>
+    <string name="day_tue">Tue</string>
+    <string name="day_wed">Wed</string>
+    <string name="day_thu">Thu</string>
+    <string name="day_fri">Fri</string>
+    <string name="day_sat">Sat</string>
+    <string name="day_sun">Sun</string>
+    <string name="trig_reliability_title">Reliability</string>
+    <string name="trig_keepalive">Keep-alive audio</string>
+    <string name="trig_keepalive_desc">Plays silence so Android keeps delivering volume keys while the screen is off. Uses a little more battery.</string>
+    <string name="trig_cpu">Keep CPU awake</string>
+    <string name="trig_cpu_desc">Holds a partial wake lock all the time. Most reliable in deep sleep, but the highest battery use.</string>
+    <string name="trig_boot">Start on boot</string>
+    <string name="trig_boot_desc">Start VolumeWake automatically when the phone turns on.</string>
+
+    <!-- Backup methods -->
+    <string name="backup_intro">Extra ways to wake the phone if the volume keys ever fail. Sensors only run while the screen is off, to save battery.</string>
+    <string name="backup_proximity">Hand wave</string>
+    <string name="backup_proximity_desc">Wave your hand over the top of the phone while the screen is off.</string>
+    <string name="backup_shake">Shake</string>
+    <string name="backup_shake_desc">Shake the phone firmly three times.</string>
+    <string name="backup_shake_sens">Sensitivity</string>
+    <string name="sens_low">Low</string>
+    <string name="sens_medium">Medium</string>
+    <string name="sens_high">High</string>
+    <string name="backup_charger">Charger plugged in</string>
+    <string name="backup_charger_desc">Turn the screen on when a charger or cable is connected.</string>
+    <string name="backup_unsupported_title">Not available</string>
+    <string name="backup_unsupported_proximity">This phone has no proximity sensor.</string>
+    <string name="backup_unsupported_shake">This phone has no accelerometer.</string>
+    <string name="backup_doubletap_title">Double-tap to wake</string>
+    <string name="backup_doubletap_body">Many phones can wake the screen with a double tap on the display – no buttons needed. This is a system feature, so you turn it on in Android’s own settings.</string>
+    <string name="backup_doubletap_steps">Realme / OPPO: Settings → Display &amp; brightness → Raise to wake / Double-tap to wake.\nXiaomi: Settings → Lock screen → Double-tap to wake up.\nSamsung: Settings → Advanced features → Motions and gestures → Double tap to turn on screen.\nVivo: Settings → Smart motion → Double-tap to wake.</string>
+    <string name="backup_doubletap_open">Open display settings</string>
+    <string name="backup_doubletap_done">I turned it on</string>
+    <string name="backup_overlay_title">Floating power button</string>
+    <string name="backup_overlay_desc">A small button you can drag anywhere. Tap it to lock the screen, hold it for the power menu.</string>
+    <string name="backup_overlay_size">Size</string>
+    <string name="backup_overlay_opacity">Opacity</string>
+    <string name="backup_dp_value">%1$d dp</string>
+    <string name="backup_percent_value">%1$d%%</string>
+    <string name="backup_overlay_tap">Tap action</string>
+    <string name="backup_overlay_long">Long-press action</string>
+    <string name="backup_overlay_perm_needed">Draw-over-other-apps permission is not granted. VolumeWake will use its accessibility service to show the button instead.</string>
+    <string name="backup_overlay_grant">Grant overlay permission</string>
+
+    <!-- Appearance -->
+    <string name="appear_theme_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_amoled">AMOLED</string>
+    <string name="appear_theme_desc">AMOLED uses true black to save power on OLED screens.</string>
+    <string name="appear_dynamic">Dynamic color</string>
+    <string name="appear_dynamic_desc">Use colors from your wallpaper.</string>
+    <string name="appear_dynamic_unsupported">Requires Android 12 or newer.</string>
+    <string name="appear_preview">Preview</string>
+    <string name="appear_preview_title">Looks like this</string>
+    <string name="appear_preview_body">Cards, buttons and the status ring follow the theme you pick.</string>
+
+    <!-- Setup guide -->
+    <string name="setup_intro">Follow these steps once. Every check updates live when you come back from Android’s settings.</string>
+    <string name="setup_progress">Step %1$d of %2$d</string>
+    <string name="setup_overview_title">Your checklist</string>
+    <string name="setup_overview_summary">%1$d of %2$d done</string>
+    <string name="setup_tap_to_open">Tap a row to open that step.</string>
+    <string name="step_accessibility">Accessibility</string>
+    <string name="step_battery">Battery optimization</string>
+    <string name="step_autostart">Auto-start</string>
+    <string name="step_notifications">Notifications</string>
+    <string name="step_overlay">Display over other apps</string>
+    <string name="step_recents">Lock in recent apps</string>
+    <string name="step_test">Test it now</string>
+    <string name="setup_acc_why">VolumeWake uses an accessibility service to read volume-key presses while the screen is off and to lock the screen. It never reads, stores or sends what is on your screen.</string>
+    <string name="setup_acc_how">1. Tap “Open accessibility settings”.\n2. Open “Installed apps” (or “Downloaded apps”) and choose VolumeWake.\n3. Turn it on and accept the Android prompt.</string>
+    <string name="setup_acc_restricted">Switch greyed out? Android blocks accessibility for apps installed from outside the Play Store. Open App info, tap the ⋮ menu (top right), choose “Allow restricted settings”, then try again.</string>
+    <string name="setup_open_accessibility">Open accessibility settings</string>
+    <string name="setup_open_appinfo">Open app info</string>
+    <string name="setup_battery_why">Doze and phone-maker battery savers freeze background apps. An exemption keeps VolumeWake alive in deep sleep.</string>
+    <string name="setup_battery_button">Allow unrestricted battery</string>
+    <string name="setup_battery_more">Phone-specific battery settings</string>
+    <string name="setup_autostart_why">Lets VolumeWake start after a reboot and come back if the system stops it.</string>
+    <string name="setup_autostart_button">Open auto-start settings</string>
+    <string name="setup_manual_note">Android cannot tell us whether this is on, so please confirm it yourself.</string>
+    <string name="setup_confirm_done">I did this</string>
+    <string name="setup_notif_why">The small persistent notification keeps the service alive. Android 13 and newer require your permission to show it.</string>
+    <string name="setup_notif_button">Allow notifications</string>
+    <string name="setup_overlay_why">Only needed for the optional floating power button. If you skip it, the button can still use the accessibility service.</string>
+    <string name="setup_overlay_button">Grant overlay permission</string>
+    <string name="setup_recents_why">Locking VolumeWake in the recent-apps screen stops “clear all” and cleaner apps from closing it.</string>
+    <string name="setup_recents_button">Open recent apps</string>
+    <string name="setup_recents_need_acc">Turn on the accessibility service first so VolumeWake can open the recent-apps screen for you.</string>
+    <string name="setup_oem_title">Your phone brand</string>
+    <string name="setup_oem_detected">Detected: %1$s</string>
+    <string name="oem_realme">Realme</string>
+    <string name="oem_oppo">OPPO / OnePlus</string>
+    <string name="oem_xiaomi">Xiaomi</string>
+    <string name="oem_samsung">Samsung</string>
+    <string name="oem_vivo">Vivo</string>
+    <string name="oem_other">Other</string>
+    <string name="oem_realme_autostart">Realme UI / ColorOS:\nSettings → Apps → Auto launch (on older versions: App management → Auto launch) and turn VolumeWake on.\nAlso: Settings → Privacy → Permission manager → Startup manager, if you have it.</string>
+    <string name="oem_realme_battery">Settings → Battery → More settings (or Power saving) → Optimize battery use → choose All apps → VolumeWake → Don’t optimize.\nThen long-press the VolumeWake icon → App info → Battery usage → turn on Allow background activity and Allow auto launch.</string>
+    <string name="oem_realme_recents">Open recent apps. Pull the VolumeWake card downwards (or tap the ⋮ / menu icon on the card) until a padlock appears, then choose Lock.</string>
+    <string name="oem_oppo_autostart">ColorOS:\nSettings → Apps → App management → VolumeWake → Auto launch (or Settings → Privacy → Startup manager) and turn it on.</string>
+    <string name="oem_oppo_battery">Settings → Battery → More battery settings → Optimize battery use → All apps → VolumeWake → Don’t optimize.\nThen App info → Battery usage → Allow background activity.</string>
+    <string name="oem_oppo_recents">Open recent apps, tap the ⋮ menu on the VolumeWake card (or pull it down) and choose Lock.</string>
+    <string name="oem_xiaomi_autostart">MIUI / HyperOS:\nSecurity app → Permissions → Autostart → turn VolumeWake on.\nOr Settings → Apps → Permissions → Autostart.</string>
+    <string name="oem_xiaomi_battery">Settings → Apps → Manage apps → VolumeWake → Battery saver → select No restrictions.\nAlso turn on “Autostart” on the same screen.</string>
+    <string name="oem_xiaomi_recents">Open recent apps, long-press the VolumeWake card and tap the padlock icon.</string>
+    <string name="oem_samsung_autostart">One UI has no auto-start list. Instead, keep VolumeWake out of sleeping apps:\nSettings → Battery → Background usage limits → Sleeping apps / Deep sleeping apps → remove VolumeWake, and add it to “Never sleeping apps”.</string>
+    <string name="oem_samsung_battery">Settings → Apps → VolumeWake → Battery → Unrestricted.\nThen Settings → Battery → Background usage limits → Never sleeping apps → add VolumeWake.</string>
+    <string name="oem_samsung_recents">Open recent apps, tap the VolumeWake icon at the top of its card and choose “Keep open”.</string>
+    <string name="oem_vivo_autostart">Funtouch OS / OriginOS:\niManager → App manager → Autostart → turn VolumeWake on.\nOr Settings → Apps → Autostart.</string>
+    <string name="oem_vivo_battery">Settings → Battery → Background power consumption management → VolumeWake → Allow high background power consumption.</string>
+    <string name="oem_vivo_recents">Open recent apps and pull the VolumeWake card down (or long-press it) until the lock icon appears.</string>
+    <string name="oem_other_autostart">Look for an “Auto-start”, “Autostart” or “Startup manager” list in Settings or in your phone’s security / manager app and enable VolumeWake. Many phones have no such list – then skip this step.</string>
+    <string name="oem_other_battery">Open Settings → Apps → VolumeWake → Battery and choose “Unrestricted” (or “Don’t optimize”).</string>
+    <string name="oem_other_recents">Open recent apps and look for a lock / pin option on the VolumeWake card (often a long-press or the card’s menu).</string>
+    <string name="setup_test_title">Test it now</string>
+    <string name="setup_test_body">1. Press your volume-key gesture – the result appears below.\n2. Or tap “Lock and wake” – VolumeWake locks the screen and wakes it again after %1$d seconds, proving both directions work.</string>
+    <string name="setup_test_none">Nothing detected yet.</string>
+    <string name="setup_test_lock_button">Lock and wake in %1$d s</string>
+    <string name="setup_test_needs_acc">Locking the screen needs the accessibility service. Finish the Accessibility step first.</string>
+    <string name="setup_test_started">Screen locks now and wakes again shortly…</string>
+    <string name="setup_finish">Finish</string>
+
+    <!-- Troubleshooting -->
+    <string name="trouble_intro">Something not working? Check the live diagnostics first, then the common problems below.</string>
+    <string name="trouble_diag_title">Live diagnostics</string>
+    <string name="diag_accessibility">Accessibility service connected</string>
+    <string name="diag_service">Background service running</string>
+    <string name="diag_keepalive">Keep-alive audio running</string>
+    <string name="diag_battery">Battery optimization disabled</string>
+    <string name="diag_notifications">Notifications allowed</string>
+    <string name="diag_gesture">At least one gesture is active</string>
+    <string name="diag_report_title">VolumeWake diagnostics</string>
+    <string name="trouble_faq_title">Common problems</string>
+    <string name="trouble_how_title">How to live with a broken power button</string>
+    <string name="trouble_how_body">• Set a double press of a volume key to “Toggle screen” in Triggers.\n• Turn on double-tap to wake (see Backup).\n• Plug in a charger or cable to wake the screen.\n• Use the Quick Settings tile, the home-screen widget or the floating button to lock the screen.\n• Hold both volume keys for the power menu (restart / shut down).\n• If the button is physically stuck and the phone keeps rebooting, get it repaired – software cannot fix a stuck key.</string>
+    <string name="faq_1_q">Volume keys do nothing when the screen is off</string>
+    <string name="faq_1_a">Check Home: the ring must say Active. Make sure the accessibility service is on, battery optimization is disabled and VolumeWake is locked in recent apps. Turn on “Keep-alive audio” in Triggers → Reliability. If it still fails, switch on “Keep CPU awake” as a last resort – some phones only deliver keys to apps that hold a wake lock.</string>
+    <string name="faq_2_q">The accessibility switch is greyed out</string>
+    <string name="faq_2_a">Android 13+ restricts apps installed outside the Play Store. Open Settings → Apps → VolumeWake → ⋮ (top right) → Allow restricted settings, then enable the service again.</string>
+    <string name="faq_3_q">It works for a while, then stops (Realme, OPPO, Xiaomi, Vivo…)</string>
+    <string name="faq_3_a">Your phone’s battery manager is killing the app. Work through every step in the Setup guide – especially Auto-start, unrestricted battery and the recent-apps lock. After a reboot, open VolumeWake once.</string>
+    <string name="faq_4_q">The screen turns on but stays on the lock screen</string>
+    <string name="faq_4_a">That is intended. VolumeWake wakes the screen like the power button does; it cannot bypass your PIN, pattern or fingerprint, and it never will.</string>
+    <string name="faq_5_q">The screen does not lock</string>
+    <string name="faq_5_a">Locking uses the accessibility service. If Home says “Active · limited”, the service is off. Re-enable it in Android’s accessibility settings.</string>
+    <string name="faq_6_q">Double presses are not recognised</string>
+    <string name="faq_6_a">Raise “Press speed” in Triggers. Both presses must be the same key. If you do not use single presses, set “Single press” to “Do nothing” – then double presses are the only thing VolumeWake waits for.</string>
+    <string name="faq_7_q">Volume still changes when I use a gesture</string>
+    <string name="faq_7_a">Set “Block normal volume change” to “Always” (or “Screen off”) in Triggers. Only keys used by a gesture are blocked. During calls VolumeWake never blocks the keys.</string>
+    <string name="faq_8_q">Long press and “both keys” are unreliable with the screen off</string>
+    <string name="faq_8_a">On some phones Android only passes single key presses to apps while the screen is off. VolumeWake then falls back to a media session which supports single and double presses. Use double press as your main wake gesture.</string>
+    <string name="faq_9_q">Hand wave or shake wakes the phone in my pocket</string>
+    <string name="faq_9_a">Turn the method off, or lower the shake sensitivity. The hand wave ignores covers longer than about 1.5 seconds, but a bag can still cause accidental wakes.</string>
+    <string name="faq_10_q">The notification disappeared</string>
+    <string name="faq_10_a">Android 14 lets you swipe away foreground-service notifications. The service keeps running. If your phone stops it, open VolumeWake once to restart.</string>
+    <string name="faq_11_q">What about battery drain?</string>
+    <string name="faq_11_a">The Home screen shows an estimate. Biggest savers: turn off “Keep CPU awake”, turn off shake and hand wave, or turn off “Keep-alive audio” if your phone delivers volume keys through accessibility alone.</string>
+    <string name="faq_12_q">Nothing works right after a restart</string>
+    <string name="faq_12_a">Before you unlock the phone for the first time after a reboot, Android restricts apps. VolumeWake starts in that early mode, but some phones still need one unlock before volume keys are delivered.</string>
+
+    <!-- About -->
+    <string name="about_tagline">Replace a broken power button with your volume keys.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_badges">No ads · No tracking · No internet access</string>
+    <string name="about_privacy_title">Privacy statement</string>
+    <string name="about_privacy_body">VolumeWake does not have the Internet permission. It cannot send anything anywhere – not your settings, not your key presses, not your screen. There are no ads, no analytics and no accounts. All settings and counters stay in the app’s private storage on your phone. If you export a backup, you decide where the file goes.</string>
+    <string name="about_acc_title">Why Accessibility?</string>
+    <string name="about_acc_body">Android only lets accessibility services see hardware key presses while the screen is off and lock the screen on your behalf. VolumeWake uses the service only for three things: (1) noticing volume-key presses, (2) locking the screen or opening the power menu when you ask, and (3) showing the optional floating button. It does not read window content, does not watch what you type and does not collect anything.</string>
+    <string name="about_perm_title">Permissions explained</string>
+    <string name="about_perm_body">• Foreground service + notification: keeps VolumeWake running.\n• Wake lock: turns the screen on and keeps timers exact.\n• Boot completed: starts the service after a restart.\n• Battery optimization exemption: stops Doze from freezing the app.\n• Display over other apps: the optional floating button.\n• Vibrate: haptic feedback.\n• Notifications: shows the service notification (Android 13+).</string>
+    <string name="about_limits_title">Known device limitations</string>
+    <string name="about_limits_body">• Some phones do not pass key presses to accessibility services while the screen is off; VolumeWake then uses a media-session fallback that supports only single and double presses.\n• Waking the screen never unlocks the phone.\n• Android 15 may refuse to start the service from the boot broadcast; the accessibility service then restarts it.\n• Keep-alive audio and “Keep CPU awake” cost battery.\n• While keep-alive audio is on, some phones may route headset media buttons to VolumeWake.\n• Aggressive phone-maker task killers (Realme, OPPO, Xiaomi, Vivo, Huawei) can still stop the app; follow the Setup guide.\n• It cannot turn on a phone that is fully powered off.\n• Hand-wave and shake wake need sensors that keep running in deep sleep; this varies by phone.</string>
+    <string name="about_oss">Built with Kotlin and Jetpack Compose. Free to use.</string>
+
+    <!-- More -->
+    <string name="more_setup_title">Setup guide</string>
+    <string name="more_setup_desc">Step-by-step checks with live status.</string>
+    <string name="more_trouble_title">Troubleshooting</string>
+    <string name="more_trouble_desc">Diagnostics and fixes for common problems.</string>
+    <string name="more_about_title">About &amp; privacy</string>
+    <string name="more_about_desc">Privacy statement, permissions and known limitations.</string>
+    <string name="more_backup_title">Backup &amp; restore</string>
+    <string name="more_backup_body">Export your settings to a file and restore them later or on another phone. The file never leaves your phone unless you share it.</string>
+    <string name="more_export">Export settings</string>
+    <string name="more_import">Import settings</string>
+    <string name="more_export_ok">Settings exported</string>
+    <string name="more_export_fail">Could not write the file</string>
+    <string name="more_import_ok">Settings restored</string>
+    <string name="more_import_fail">That file is not a VolumeWake backup</string>
+    <string name="more_stats_title">Usage statistics</string>
+    <string name="stats_total">Total triggers</string>
+    <string name="stats_failed">Failed actions</string>
+    <string name="stats_backup">Backup wakes</string>
+    <string name="stats_empty">Nothing recorded yet.</string>
+    <string name="stats_reset">Reset statistics</string>
+    <string name="stats_never">never</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">VolumeWake service</string>
+    <string name="notif_channel_desc">Keeps VolumeWake listening for your volume keys.</string>
+    <string name="notif_title">VolumeWake is active</string>
+    <string name="notif_text">Listening for your volume keys</string>
+    <string name="notif_text_no_a11y">Accessibility is off – tap to fix</string>
+    <string name="notif_action_pause">Pause</string>
+
+    <!-- Tiles, widget, shortcuts -->
+    <string name="tile_toggle_label">VolumeWake</string>
+    <string name="tile_lock_label">Lock screen</string>
+    <string name="widget_label">Lock screen</string>
+    <string name="widget_description">One-tap button that locks the screen.</string>
+    <string name="widget_text">Lock</string>
+    <string name="shortcut_lock_short">Lock screen</string>
+    <string name="shortcut_lock_long">Lock the screen</string>
+    <string name="shortcut_power_short">Power menu</string>
+    <string name="shortcut_power_long">Open the power menu</string>
+    <string name="quick_action_failed">Turn on the VolumeWake accessibility service first</string>
+    <string name="overlay_cd">Floating power button</string>
+
+    <!-- Accessibility service -->
+    <string name="accessibility_service_description">VolumeWake notices volume-key presses so they can wake or lock your phone, and it carries out the lock-screen and power-menu actions. It does not read, store or send anything that is on your screen.</string>
+    <string name="accessibility_service_label" translatable="false">VolumeWake</string>
+</resources>

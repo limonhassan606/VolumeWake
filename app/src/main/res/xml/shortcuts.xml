@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="lock_screen"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_lock"
+        android:shortcutShortLabel="@string/shortcut_lock_short"
+        android:shortcutLongLabel="@string/shortcut_lock_long">
+        <intent
+            android:action="com.volumewake.app.action.LOCK"
+            android:targetPackage="com.volumewake.app"
+            android:targetClass="com.volumewake.app.ui.QuickActionActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="power_menu"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_power"
+        android:shortcutShortLabel="@string/shortcut_power_short"
+        android:shortcutLongLabel="@string/shortcut_power_long">
+        <intent
+            android:action="com.volumewake.app.action.POWER_MENU"
+            android:targetPackage="com.volumewake.app"
+            android:targetClass="com.volumewake.app.ui.QuickActionActivity" />
+    </shortcut>
+</shortcuts>

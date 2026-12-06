@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand palette (also used by the Compose theme in ui/theme/Color.kt) -->
+    <color name="brand_blue">#1E3A8A</color>
+    <color name="brand_indigo">#4B3FC7</color>
+    <color name="brand_violet">#7C3AED</color>
+    <color name="brand_teal">#14B8A6</color>
+    <color name="splash_background">#3A36B8</color>
+    <color name="window_background_light">#F6F7FC</color>
+    <color name="window_background_dark">#0E1020</color>
+    <color name="widget_text">#FFFFFF</color>
+</resources>
