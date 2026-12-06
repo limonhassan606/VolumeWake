@@ -54,6 +54,9 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The action's default also installs the obsolete 'tools' package, which no longer exists.
+          packages: platform-tools
 
       - name: Install SDK platform and build tools
         run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
@@ -103,6 +106,8 @@ jobs:
           java-version: "17"
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install SDK platform and build tools
         run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
@@ -175,6 +180,8 @@ jobs:
           java-version: "17"
 
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install SDK platform and build tools
         run: sdkmanager --install "platforms;android-34" "build-tools;34.0.0"
